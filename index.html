@@ -1,0 +1,598 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Bebas+Neue&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .app {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--color-background-tertiary);
+    min-height: 600px;
+    padding: 0;
+  }
+
+  .header {
+    background: #C0392B;
+    color: #fff;
+    padding: 20px 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '+';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    right: -20px;
+    top: -40px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+  }
+
+  .search-bar {
+    background: var(--color-background-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .search-bar i { color: var(--color-text-secondary); font-size: 18px; }
+  .search-bar input {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    flex: 1;
+    outline: none;
+  }
+  .search-bar input::placeholder { color: var(--color-text-tertiary); }
+
+  .tabs {
+    display: flex;
+    background: var(--color-background-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    font-family: 'Noto Sans KR', sans-serif;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab.active {
+    color: #C0392B;
+    border-bottom: 2px solid #C0392B;
+  }
+
+  .content { padding: 16px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .guide-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    text-align: left;
+  }
+  .guide-card:hover { border-color: var(--color-border-secondary); }
+
+  .card-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+  .card-urgent {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  .emergency-banner {
+    background: #C0392B;
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .emergency-banner i { color: #fff; font-size: 28px; flex-shrink: 0; }
+  .em-text { flex: 1; }
+  .em-text strong { color: #fff; font-size: 15px; display: block; margin-bottom: 2px; }
+  .em-text span { color: rgba(255,255,255,0.75); font-size: 12px; }
+  .em-call {
+    background: #fff;
+    color: #C0392B;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .detail-panel {
+    display: none;
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-lg);
+    border: 0.5px solid var(--color-border-tertiary);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .detail-panel.open { display: block; }
+
+  .detail-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .detail-header .dh-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .detail-header h2 {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .detail-header p {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+
+  .close-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-size: 20px;
+    padding: 4px;
+  }
+
+  .steps-list { padding: 16px; }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #C0392B;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .step-text p {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .warning-box {
+    margin: 0 16px 16px;
+    background: #FFF3F3;
+    border: 0.5px solid #F7C1C1;
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .warning-box i { color: #C0392B; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .warning-box p { font-size: 12px; color: #711F1F; line-height: 1.5; }
+
+  .tip-box {
+    margin: 0 16px 16px;
+    background: var(--color-background-info);
+    border: 0.5px solid var(--color-border-info);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tip-box i { color: var(--color-text-info); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .tip-box p { font-size: 12px; color: var(--color-text-info); line-height: 1.5; }
+
+  .hidden { display: none !important; }
+</style>
+
+<div class="app" aria-label="응급처치 가이드 앱">
+  <h2 class="sr-only" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">응급처치 가이드 — 주요 응급상황 대처법 모음</h2>
+
+  <div class="header">
+    <div class="header-label">Emergency First Aid</div>
+    <h1>응급처치 가이드</h1>
+    <div class="header-sub">침착하게, 빠르게, 정확하게</div>
+  </div>
+
+  <div class="search-bar">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" placeholder="상황을 검색하세요 (예: 화상, 골절...)" id="searchInput" oninput="filterCards()" />
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('all', this)">전체</button>
+    <button class="tab" onclick="switchTab('urgent', this)">긴급</button>
+    <button class="tab" onclick="switchTab('injury', this)">외상</button>
+    <button class="tab" onclick="switchTab('medical', this)">내과</button>
+    <button class="tab" onclick="switchTab('environment', this)">환경</button>
+  </div>
+
+  <div class="content">
+    <div class="emergency-banner" onclick="alert('119 또는 112에 전화하세요!')">
+      <i class="ti ti-phone-call" aria-hidden="true"></i>
+      <div class="em-text">
+        <strong>생명이 위험한 상황</strong>
+        <span>즉시 119에 신고하세요</span>
+      </div>
+      <div class="em-call">119</div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel"></div>
+
+    <div class="section-label" id="sectionLabel">주요 응급처치</div>
+    <div class="card-grid" id="cardGrid"></div>
+  </div>
+</div>
+
+<script>
+const guides = [
+  {
+    id: 'cpr',
+    title: '심폐소생술 (CPR)',
+    desc: '심장 정지 시 즉각 시행',
+    icon: 'ti-heartbeat',
+    iconBg: '#FCEBEB', iconColor: '#C0392B',
+    tag: '긴급', tagBg: '#FCEBEB', tagColor: '#A32D2D',
+    category: 'urgent',
+    warning: '훈련받지 않았더라도 흉부 압박만 시행해도 생명을 살릴 수 있습니다.',
+    tip: null,
+    steps: [
+      { title: '안전 확인 및 의식 확인', desc: '환자에게 다가가 어깨를 두드리며 "괜찮으세요?" 라고 큰 소리로 묻습니다.' },
+      { title: '119 신고', desc: '반응이 없으면 즉시 주변에 119 신고를 요청하거나 직접 신고합니다. AED가 있다면 가져오도록 부탁합니다.' },
+      { title: '정상 호흡 확인', desc: '10초 이내로 가슴 움직임과 호흡을 확인합니다. 없거나 비정상이면 CPR을 시작합니다.' },
+      { title: '흉부 압박 30회', desc: '손꿈치를 흉골 중앙에 놓고 팔을 곧게 펴 5~6cm 깊이로 분당 100~120회 속도로 압박합니다.' },
+      { title: '인공호흡 2회', desc: '머리를 뒤로 젖히고 턱을 들어 기도를 확보 후, 코를 막고 입을 덮어 1초씩 2회 숨을 불어넣습니다. 가슴이 올라오는지 확인하세요.' },
+      { title: '반복', desc: '30:2 비율로 119 도착 또는 AED 사용 전까지 중단 없이 반복합니다.' },
+    ]
+  },
+  {
+    id: 'choking',
+    title: '기도 폐쇄 (하임리히법)',
+    desc: '이물질 흡입으로 질식 시',
+    icon: 'ti-lungs',
+    iconBg: '#FAECE7', iconColor: '#993C1D',
+    tag: '긴급', tagBg: '#FAECE7', tagColor: '#712B13',
+    category: 'urgent',
+    warning: '1세 미만 영아에게는 하임리히법 대신 등 두드리기와 가슴 밀어내기를 사용합니다.',
+    tip: '환자가 기침할 수 있다면 기침을 계속 유도하세요.',
+    steps: [
+      { title: '상태 파악', desc: '"목에 뭔가 걸렸나요?" 물어보세요. 기침을 못하거나 말을 못하면 즉시 도움을 줍니다.' },
+      { title: '등 두드리기 5회', desc: '한 손으로 가슴을 지지하고 등의 견갑골 사이를 손꿈치로 세게 5회 두드립니다.' },
+      { title: '복부 밀어내기 5회', desc: '환자 뒤에 서서 한 손 주먹을 배꼽과 명치 사이에 대고 다른 손으로 감싼 후 안쪽 위로 세게 5회 당깁니다.' },
+      { title: '반복', desc: '이물질이 나올 때까지 등 두드리기와 복부 밀어내기를 번갈아 반복합니다.' },
+      { title: '의식 잃으면 CPR', desc: '의식을 잃으면 즉시 바닥에 눕히고 CPR을 시작합니다. 이물질이 보이면 제거하세요.' },
+    ]
+  },
+  {
+    id: 'burn',
+    title: '화상 처치',
+    desc: '열, 화학물질, 전기 등',
+    icon: 'ti-flame',
+    iconBg: '#FAEEDA', iconColor: '#854F0B',
+    tag: '외상', tagBg: '#FAEEDA', tagColor: '#633806',
+    category: 'injury',
+    warning: '얼음이나 된장, 소주 등을 바르지 마세요. 물집은 터뜨리지 않습니다.',
+    tip: '화상 면적이 손바닥 크기 이상이거나 얼굴/손/발에 생겼다면 병원을 방문하세요.',
+    steps: [
+      { title: '열원에서 분리', desc: '불꽃, 증기, 화학물질 등 원인에서 즉시 벗어납니다. 옷에 불이 붙은 경우 멈추고, 엎드리고, 굴립니다.' },
+      { title: '흐르는 찬물로 식히기', desc: '화상 부위를 10~20분간 흐르는 찬물(15~25℃)로 식힙니다. 얼음은 사용하지 않습니다.' },
+      { title: '이물질 제거', desc: '반지, 시계, 타이트한 옷 등을 부드럽게 제거합니다. 피부에 달라붙은 경우 억지로 떼지 마세요.' },
+      { title: '상처 덮기', desc: '깨끗한 거즈나 천으로 가볍게 덮습니다. 솜이나 접착붕대는 피하세요.' },
+      { title: '병원 이송', desc: '2도 이상 화상, 넓은 면적, 특수 부위 화상은 병원 치료가 필요합니다.' },
+    ]
+  },
+  {
+    id: 'bleeding',
+    title: '출혈 처치',
+    desc: '외상으로 인한 심한 출혈',
+    icon: 'ti-droplet',
+    iconBg: '#FCEBEB', iconColor: '#A32D2D',
+    tag: '외상', tagBg: '#FCEBEB', tagColor: '#A32D2D',
+    category: 'injury',
+    warning: '지혈대는 최후 수단입니다. 사용 시 적용 시간을 기록하세요.',
+    tip: null,
+    steps: [
+      { title: '장갑 착용', desc: '가능하면 일회용 장갑을 착용해 감염을 예방합니다.' },
+      { title: '직접 압박', desc: '깨끗한 천이나 거즈로 상처를 덮고 강하게 압박합니다. 최소 10~15분간 유지하세요.' },
+      { title: '거즈 교체 금지', desc: '피가 거즈를 적시더라도 제거하지 말고 그 위에 덧댑니다.' },
+      { title: '거상 유지', desc: '출혈 부위를 심장보다 높이 들어 올립니다.' },
+      { title: '압박 붕대', desc: '압박을 유지한 채 붕대로 고정합니다. 너무 조이지 않게 주의합니다.' },
+    ]
+  },
+  {
+    id: 'fracture',
+    title: '골절 처치',
+    desc: '뼈 골절 또는 탈구 의심',
+    icon: 'ti-bone',
+    iconBg: '#E6F1FB', iconColor: '#185FA5',
+    tag: '외상', tagBg: '#E6F1FB', tagColor: '#0C447C',
+    category: 'injury',
+    warning: '척추 골절이 의심되면 절대로 환자를 움직이지 마세요.',
+    tip: '골절 부위가 파랗게 변하거나 감각이 없어지면 혈관/신경 손상을 의심하고 즉시 병원으로 이송합니다.',
+    steps: [
+      { title: '고정', desc: '골절 부위를 현재 위치에서 움직이지 않도록 고정합니다. 부목이 있으면 사용합니다.' },
+      { title: '부목 적용', desc: '단단한 막대, 우산 등으로 부목을 만들어 골절 위아래 관절을 포함하도록 고정합니다.' },
+      { title: '냉찜질', desc: '수건으로 감싼 얼음 팩을 15~20분간 대어 부종과 통증을 줄입니다.' },
+      { title: '순환 확인', desc: '말단부의 색깔, 온도, 감각, 맥박을 확인합니다.' },
+      { title: '병원 이송', desc: '이송 중에도 고정 상태를 유지하고 충격을 최소화합니다.' },
+    ]
+  },
+  {
+    id: 'stroke',
+    title: '뇌졸중 (FAST)',
+    desc: '뇌혈관 막힘·파열 응급',
+    icon: 'ti-brain',
+    iconBg: '#FBEAF0', iconColor: '#993556',
+    tag: '긴급', tagBg: '#FBEAF0', tagColor: '#72243E',
+    category: 'urgent',
+    warning: '황금시간은 4.5시간입니다. 증상 발생 즉시 119에 신고하세요.',
+    tip: 'F(Face 안면 마비), A(Arm 팔 약화), S(Speech 언어 장애), T(Time 즉시 신고)로 기억하세요.',
+    steps: [
+      { title: 'F - 얼굴 확인', desc: '웃어보라고 요청합니다. 얼굴 한쪽이 처지거나 비대칭이면 이상입니다.' },
+      { title: 'A - 팔 확인', desc: '두 팔을 앞으로 뻗게 합니다. 한쪽 팔이 처지거나 힘이 없으면 이상입니다.' },
+      { title: 'S - 언어 확인', desc: '간단한 문장을 말하게 합니다. 말이 어눌하거나 이해 못하면 이상입니다.' },
+      { title: 'T - 즉시 신고', desc: '하나라도 해당되면 즉시 119에 신고합니다. 발생 시간을 기록해 두세요.' },
+      { title: '안전한 자세 유지', desc: '의식이 있으면 편안하게 눕히고, 옷을 느슨하게 합니다. 음식이나 물은 주지 마세요.' },
+    ]
+  },
+  {
+    id: 'heatstroke',
+    title: '열사병 처치',
+    desc: '고온 환경 노출로 체온 상승',
+    icon: 'ti-sun',
+    iconBg: '#FAEEDA', iconColor: '#854F0B',
+    tag: '환경', tagBg: '#FAEEDA', tagColor: '#633806',
+    category: 'environment',
+    warning: '체온이 40℃ 이상이면 즉시 냉각을 시작하고 119에 신고합니다.',
+    tip: '열경련이나 열탈진은 가벼운 초기 증상입니다. 즉시 서늘한 곳으로 이동하세요.',
+    steps: [
+      { title: '시원한 곳으로 이동', desc: '즉시 그늘지고 서늘한 곳 또는 에어컨이 있는 실내로 이동합니다.' },
+      { title: '옷 느슨하게', desc: '넥타이, 벨트 등 조이는 옷을 풀고 젖은 옷은 벗깁니다.' },
+      { title: '냉각 시도', desc: '차가운 물로 적신 타월로 목, 겨드랑이, 사타구니를 식힙니다. 가능하면 얼음 팩을 사용합니다.' },
+      { title: '수분 공급', desc: '의식이 있고 구토가 없으면 시원한 물을 천천히 마시게 합니다. 이온 음료도 좋습니다.' },
+      { title: '119 신고', desc: '의식이 흐릿하거나 체온이 39℃ 이상이면 즉시 119에 신고합니다.' },
+    ]
+  },
+  {
+    id: 'anaphylaxis',
+    title: '아나필락시스',
+    desc: '심각한 알레르기 반응',
+    icon: 'ti-alert-triangle',
+    iconBg: '#FCEBEB', iconColor: '#A32D2D',
+    tag: '긴급', tagBg: '#FCEBEB', tagColor: '#A32D2D',
+    category: 'urgent',
+    warning: '에피펜이 있다면 즉시 허벅지에 주사합니다. 주사 후에도 반드시 병원 이송이 필요합니다.',
+    tip: null,
+    steps: [
+      { title: '원인 차단', desc: '알레르기 원인 물질(식품, 약물, 곤충 독 등)을 즉시 제거하거나 노출을 중단합니다.' },
+      { title: '119 신고', desc: '즉시 119에 신고합니다. 아나필락시스는 수분 내 생명을 위협할 수 있습니다.' },
+      { title: '에피펜 투여', desc: '자동주사기(에피펜)가 있다면 허벅지 바깥쪽에 주사합니다. 옷 위에도 투여 가능합니다.' },
+      { title: '자세 조절', desc: '쇼크 증상(창백, 맥박 약함)이 있으면 다리를 올린 자세로 눕힙니다. 호흡 곤란이면 상체를 올립니다.' },
+      { title: '반복 투여 고려', desc: '증상이 호전되지 않으면 5~15분 후 두 번째 에피펜을 투여할 수 있습니다.' },
+    ]
+  },
+  {
+    id: 'seizure',
+    title: '경련 처치',
+    desc: '발작, 간질 발작 대응',
+    icon: 'ti-activity',
+    iconBg: '#E1F5EE', iconColor: '#0F6E56',
+    tag: '내과', tagBg: '#E1F5EE', tagColor: '#085041',
+    category: 'medical',
+    warning: '입에 절대 손이나 물건을 넣지 마세요. 억지로 잡아 고정하지 마세요.',
+    tip: '경련이 5분 이상 지속되거나 반복되면 즉시 119에 신고합니다.',
+    steps: [
+      { title: '시간 기록', desc: '경련 시작 시간을 기록합니다. 5분 이상이면 즉시 119에 신고합니다.' },
+      { title: '주변 정리', desc: '날카로운 물건을 치우고 머리 아래에 부드러운 것을 받칩니다.' },
+      { title: '옆으로 눕히기', desc: '기도 확보를 위해 회복 자세(옆으로)로 눕힙니다.' },
+      { title: '지켜보기', desc: '경련이 멈출 때까지 옆에서 지켜봅니다. 억지로 움직임을 막지 마세요.' },
+      { title: '회복 후 확인', desc: '경련 후 의식이 회복되면 편안하게 눕히고 안심시킵니다. 의식이 돌아오지 않으면 CPR을 확인합니다.' },
+    ]
+  },
+];
+
+let activeCategory = 'all';
+let activeGuideId = null;
+
+function renderCards(list) {
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--color-text-secondary);font-size:14px;padding:8px 0;">검색 결과가 없습니다.</p>';
+    return;
+  }
+  list.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'guide-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', g.title + ' 응급처치 보기');
+    card.innerHTML = `
+      <div class="card-icon-wrap" style="background:${g.iconBg};">
+        <i class="ti ${g.icon}" style="color:${g.iconColor};" aria-hidden="true"></i>
+      </div>
+      <div class="card-title">${g.title}</div>
+      <div class="card-desc">${g.desc}</div>
+      <span class="card-urgent" style="background:${g.tagBg};color:${g.tagColor};">${g.tag}</span>
+    `;
+    card.onclick = () => openDetail(g.id);
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') openDetail(g.id); };
+    grid.appendChild(card);
+  });
+}
+
+function openDetail(id) {
+  const g = guides.find(x => x.id === id);
+  if (!g) return;
+  activeGuideId = id;
+  const panel = document.getElementById('detailPanel');
+  let stepsHtml = g.steps.map((s, i) => `
+    <div class="step-item">
+      <div class="step-num">${i + 1}</div>
+      <div class="step-text">
+        <strong>${s.title}</strong>
+        <p>${s.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  let warningHtml = g.warning ? `
+    <div class="warning-box">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      <p>${g.warning}</p>
+    </div>` : '';
+
+  let tipHtml = g.tip ? `
+    <div class="tip-box">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <p>${g.tip}</p>
+    </div>` : '';
+
+  panel.innerHTML = `
+    <div class="detail-header">
+      <div class="dh-icon" style="background:${g.iconBg};">
+        <i class="ti ${g.icon}" style="color:${g.iconColor};" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h2>${g.title}</h2>
+        <p>${g.desc}</p>
+      </div>
+      <button class="close-btn" onclick="closeDetail()" aria-label="닫기">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="steps-list">${stepsHtml}</div>
+    ${warningHtml}
+    ${tipHtml}
+  `;
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  document.getElementById('detailPanel').classList.remove('open');
+  activeGuideId = null;
+}
+
+function switchTab(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('searchInput').value = '';
+  closeDetail();
+  const filtered = cat === 'all' ? guides : guides.filter(g => g.category === cat);
+  renderCards(filtered);
+}
+
+function filterCards() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let pool = activeCategory === 'all' ? guides : guides.filter(g => g.category === activeCategory);
+  if (q) pool = pool.filter(g =>
+    g.title.includes(q) || g.desc.includes(q) || g.tag.includes(q)
+  );
+  closeDetail();
+  renderCards(pool);
+}
+
+renderCards(guides);
+</script>
